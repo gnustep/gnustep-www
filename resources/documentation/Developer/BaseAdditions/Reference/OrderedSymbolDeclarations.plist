@@ -1,4 +1,8 @@
 {
+    "(GSOperationCompletion)" = (
+	"-operationCompleted",
+	"-shouldStopOperation:afterItemAt:completedWith:"
+    );
     GCObject = (
 	"+gcCollectGarbage",
 	"+gcIsCollecting",
@@ -15,6 +19,14 @@
 	"-gcSetPreviousObject:",
 	"-gcAlreadyVisited",
 	"-gcSetVisited:"
+    );
+    GSBoxWeak = (
+	"-value",
+	"-setValue:",
+	"+boxWeak:",
+	"-initWithValue:",
+	"-setValue:",
+	"-value"
     );
     GSMimeCodingContext = (
 	"-atEnd",
@@ -124,7 +136,8 @@
 	"-setBuggyQuotes:",
 	"-setDefaultCharset:",
 	"-setHeadersOnly",
-	"-setIsHttp"
+	"-setIsHttp",
+	"-setMultipartAsData:"
     );
     GSMimeSMTPClient = (
 	"-abort",
@@ -158,6 +171,34 @@
 	"-setUse8bit:",
 	"-textEncoding",
 	"-use8bit"
+    );
+    GSMinHeap = (
+	"-containsObject:",
+	"-containsObjectIdenticalTo:",
+	"-count",
+	"-drop",
+	"-empty",
+	"-initWithCapacity:andComparator:",
+	"-next",
+	"-peek",
+	"-pop",
+	"-popRetained",
+	"-push:",
+	"-pushIfNotPresent:",
+	"-removeObject:",
+	"-removeObjectIdenticalTo:",
+	"-repositionObject:"
+    );
+    GSOperation = (
+	"-addOperationTarget:performSelector:",
+	"-addOperationTarget:performSelector:withObject:",
+	"-getTarget:selector:object:result:ofItem:",
+	"-initTarget:selector:object:",
+	"-itemCount",
+	"-setObject:atIndex:",
+	"-setSelector:atIndex:",
+	"-setResult:atIndex:",
+	"-setTarget:atIndex:"
     );
     GSSAXHandler = (
 	"+handler",
@@ -235,6 +276,7 @@
 	"-credentials",
 	"-debug",
 	"-disconnect:",
+	"-handle",
 	"-handshake",
 	"-hostName",
 	"-issuer",
@@ -419,8 +461,10 @@
     );
     "NSData(GNUstepBase)" = (
 	"+dataWithRandomBytesOfLength:",
+	"+randomBytes:ofLength:",
 	"-escapedRepresentation",
 	"-escapedRepresentation:",
+	"-initWithBytesNoCopy:length:freeFunction:",
 	"-gunzipped",
 	"-gzipped:",
 	"-isGzipped",
@@ -476,6 +520,11 @@
 	"-smtpClient:mimeSent:",
 	"-smtpClient:mimeUnsent:"
     );
+    "NSObject(GSProgressDelegate)" = (
+	"-progressCancelled:",
+	"-progressPaused:",
+	"-progressResumed:"
+    );
     "NSObject(MemoryFootprint)" = (
 	"+contentSizeOf:excluding:",
 	"-sizeInBytesExcluding:",
@@ -483,10 +532,20 @@
 	"-sizeOfContentExcluding:",
 	"-sizeOfInstance"
     );
+    "NSOperation(GNUstep)" = (
+	"+operationTarget:performSelector:",
+	"+operationTarget:performSelector:withObject:",
+	"-delegate",
+	"-setDelegate:"
+    );
     "NSProcessInfo(GNUstepBase)" = (
 	"-debugLoggingEnabled",
 	"-debugSet",
 	"-setDebugLoggingEnabled:"
+    );
+    "NSProgress(GNUstepBase)" = (
+	"-delegate",
+	"-setDelegate:"
     );
     "NSString(GNUstepBase)" = (
 	"+stringWithFormat:arguments:",

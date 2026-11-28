@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<!-- Created by GNU Texinfo 7.1.1, https://www.gnu.org/software/texinfo/ -->
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <!-- Copyright © 1997-2005 Free Software Foundation
@@ -31,22 +31,18 @@ into another language, under the above conditions for modified versions. -->
 <link href="Error-Handling.html" rel="next" title="Error Handling">
 <link href="ObjectiveC.html" rel="prev" title="ObjectiveC">
 <style type="text/css">
-<!--
 a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
 span:hover a.copiable-link {visibility: visible}
 ul.mark-bullet {list-style-type: disc}
--->
 </style>
 
 
 </head>
 
-<body lang="en">
+<body>
 <div class="section-level-extent" id="Memory-Management">
-<div class="nav-panel">
-<p>
-Next: <a href="Error-Handling.html" accesskey="n" rel="next">Error Handling</a>, Previous: <a href="ObjectiveC.html" accesskey="p" rel="prev">ObjectiveC</a>, Up: <a href="index.html" accesskey="u" rel="up">Coding Standards</a> &nbsp; [<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</p>
-</div>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Error-Handling.html" accesskey="n" rel="next">Error Handling</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="ObjectiveC.html" accesskey="p" rel="prev">ObjectiveC</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" accesskey="u" rel="up">Coding Standards</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
 <hr>
 <h3 class="section" id="Memory-Management-1"><span>4.1 Memory Management<a class="copiable-link" href="#Memory-Management-1"> &para;</a></span></h3>
 
@@ -57,9 +53,14 @@ counting (ARC)
 </p><ul class="itemize mark-bullet">
 <li>ASSIGN(object,value) to assign an object variable, performing the appropriate retain/release as necessary.
 </li><li>ASSIGNCOPY(object,value) to copy the value and assign it to the object.
+</li><li>AUTORELEASE(object) to add the object to the current autorelease pool so
+that it will be released when the pool is destroyed/drained.
 </li><li>DESTROY(object) to release an object variable and set it to nil.
 </li><li>ENTER_POOL and LEAVE_POOL to bracket statements which should be performed
-inside their own auutorlease context.
+inside their own autorlease context.
+</li><li>RELEASE(object) to decrement the retain count of an object.
+</li><li>RETAIN(object) to increment the retain count of an object and return that
+object.
 </li></ul>
 
 </div>

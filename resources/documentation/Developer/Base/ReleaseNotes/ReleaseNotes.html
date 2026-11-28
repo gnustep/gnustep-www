@@ -23,15 +23,16 @@
         <h1><a name="title$ReleaseNotes">GNUstep Base Release Notes</a></h1>
         <h3>Authors</h3>
         <dl>
-          <dt><a href="http://www.gnustep.org/developers/whoiswho.html">Adam Fedor</a> (<a href="mailto:fedor@gnu.org"><code>fedor@gnu.org</code></a>)</dt>
+          <dt><a href="https://www.gnustep.org/developers/whoiswho.html">Adam Fedor</a> (<a href="mailto:fedor@gnu.org"><code>fedor@gnu.org</code></a>)</dt>
           <dd>
           </dd>
-          <dt><a href="http://www.gnustep.org/developers/whoiswho.html">Richard Frith-Macdonald</a> (<a href="mailto:rfm@gnu.org"><code>rfm@gnu.org</code></a>)</dt>
+          <dt><a href="https://www.gnustep.org/developers/whoiswho.html">Richard Frith-Macdonald</a> (<a href="mailto:rfm@gnu.org"><code>rfm@gnu.org</code></a>)</dt>
           <dd>
           </dd>
         </dl>
-        <p><b>Copyright:</b> (C) 2005-2023 Free Software Foundation, Inc.</p>
+        <p><b>Copyright:</b> (C) 2005-2026 Free Software Foundation, Inc.</p>
 
+    
               <h1><a name="001000000000">Base Release Notes</a></h1>
         <p>
 
@@ -40,14 +41,485 @@
 	migrate to using a newer version of the library.
               </p>
 
-	        <h2><a name="001001000000">Version 1.31.1</a></h2>
+	        <h2><a name="001001000000">Version 1.32.0</a></h2>
         <p>
-Bugfix realease correcting a missing KVO method when using the
+
+          <strong>NSObjectScripting:</strong>
+          Replaced the erroneous empty NSObjectScripting class with Cocoa&apos;s
+          NSScripting category on NSObject and its method declarations.
+          The methods remain unimplemented and raise exceptions unless
+          overridden. Code using the former placeholder class must use
+          NSObject instead and be rebuilt.
+                </p>
+        <p>
+
+          <strong>NSArray and NSMutableArray:</strong>
+          Corrected class initialization ordering to ensure that
+          NSMutableArrayClass and GSMutableArrayClass are set
+          during NSMutableArray initialization. This prevents
+          concurrent first use from returning nil or an abstract
+          NSMutableArray instance.<br />
+	  Additional improvements were made to array initialisation
+	  and dictionary/collection performance.
+                </p>
+        <p>
+
+          <strong>NSAutoreleasePool:</strong>
+          Improved thread-exit cleanup by explicitly passing
+          thread autorelease variables to cleanup routines,
+          allowing correct cleanup even when thread-local
+          storage is no longer accessible.
+                </p>
+        <p>
+
+          <strong>NSBundle:</strong>
+          Improved thread safety and performance of localized
+          string lookup by allowing threads to reuse their
+          most recently accessed localization tables.
+          Improved protection of cached bundle information
+          during cache cleanup.
+                </p>
+        <p>
+
+          <strong>NSCache:</strong>
+          Corrected count-limit handling so that a zero
+          count limit means unlimited capacity rather than
+          causing every inserted object to be evicted.
+                </p>
+        <p>
+
+          <strong>NSCalendar and NSDateComponents:</strong>
+          Implemented -rangeOfUnit:startDate:interval: and
+          -rangeOfUnit:inUnit:forDate: to return the relevant
+          calendar-unit intervals and ranges. Corrected
+          NSDateComponents copying so that mutable instances produce
+          independent copies rather than returning the original object.
+                </p>
+        <p>
+
+          <strong>NSData</strong>
+          Added a GNUstep additions method for more efficient
+          generation of random data.
+                </p>
+        <p>
+
+          <strong>NSDate</strong>
+          Corrected handling of tiny dates on big-endian systems.
+                </p>
+        <p>
+
+	  <strong>NSDateFormatter</strong>
+	  Corrected initialisation of instances when decoding from an archive.
+                </p>
+        <p>
+
+          <strong>NSDecimal and NSDecimalNumber:</strong>
+          Corrected overflow reporting for negative results
+          in decimal addition, subtraction and multiplication.
+          Improved decimal comparison so that insignificant
+          trailing zeros do not affect equality.
+                </p>
+        <p>
+
+	  <strong>NSDictionary and GSDictionary</strong>
+	  Improved performance for dictionaries containing small numbers
+	  entries, including optimisations to retrieval of keys and values.
+	  Added method for obtaining objects and keys together with a count.
+                </p>
+        <p>
+
+	  <strong>NSFileHandle</strong>
+	  Fixed -synchronizeFile to use fsync() on the file descriptor
+	  rather than sync(), avoiding the unnecessary synchronisation
+	  of unrelated filesystem changes.<br />
+	  Improved TLS handling for file handles and ensured that shared
+	  standard file handles are created safely when accessed concurrently
+	  from multiple threads.
+                </p>
+        <p>
+
+	  <strong>NSFileManager</strong>
+	  Fixed symbolic-link copying, linking and cross-filesystem moving
+	  so that applying attributes to a recreated symbolic link does not
+	  inadvertently modify the file to which it points.<br />
+	  Fixed -enumeratorAtURL: to return URLs relative to the requested
+	  enumeration location rather than the current working directory.
+                </p>
+        <p>
+
+          <strong>NSHost:</strong>
+          Improved portability of reverse hostname lookup by
+          supporting the five-argument gethostbyaddr_r interface
+          found on Solaris and other systems.
+                </p>
+        <p>
+
+          <strong>NSHTTPCookieStorage:</strong>
+          Added locking to make cookie storage instances thread-safe
+          and corrected loading from persistent storage to avoid
+          duplicate cookies.
+                </p>
+        <p>
+
+          <strong>NSIndexSet:</strong>
+          Added predicate-based index searching methods, including
+          -indexPassingTest:, -indexWithOptions:passingTest:,
+          -indexInRange:options:passingTest:, -indexesPassingTest:,
+          -indexesWithOptions:passingTest: and
+          -indexesInRange:options:passingTest:. Fixed range enumeration
+          methods to respect the requested range and avoid visiting
+          indexes outside it.
+                </p>
+        <p>
+
+          <strong>NSInvocation and NSMethodSignature:</strong>
+          Improved handling of structures containing bitfields
+          in method type encodings. Corrected structure size
+          and alignment calculations using runtime information,
+          allowing structures containing bitfields to be passed
+          and returned correctly through invocations.
+                </p>
+        <p>
+
+          <strong>NSKeyedUnarchiver and NSSecureCoding:</strong>
+          Implemented enforcement of allowed-class restrictions when
+          decoding securely. The secure decoding entry points now
+          reject objects whose classes are not in the permitted class
+          set or which do not support secure coding, returning an
+          NSError on failure. Added NSSecureCoding conformance to
+          the property-list foundation classes, including NSString,
+          NSData, NSDate, NSNumber, NSArray, NSDictionary and NSSet,
+          allowing collections of secure objects to be decoded securely.
+                </p>
+        <p>
+
+          <strong>NSKVOSupport:</strong>
+          Extended the new Key-Value Observing implementation
+          to all supported Objective-C runtimes. Added a
+          class-swizzling backend for runtimes without the
+          libobjc2 per-object method addition extension.
+          Corrected observation of mutable dictionary contents
+          on the GNU runtime and improved observer notification
+          handling and performance.
+                </p>
+        <p>
+
+          <strong>NSMapTable and NSHashTable:</strong>
+          Corrected weak-pointer enumeration and improved its
+          performance by explicitly retaining values during
+          enumeration rather than relying on autorelease pools.
+          Fixed weak-value hash table rehashing so that entries
+          remain accessible after the table grows.
+                </p>
+        <p>
+
+	  <strong>NSMethodSignature</strong>
+	  Improved caching of method signatures. Previously encountered
+	  type encodings can now be retrieved without taking the cache lock
+	  in the common case. Cached signatures are retained for the lifetime
+	  of the process, and the cache is limited in size.
+                </p>
+        <p>
+
+	  <strong>NSNotificationCenter</strong>
+	  Improved concurrent notification delivery by replacing the single
+	  table lock with multiple recursive lock stripes selected according
+	  to notification name. Notifications with different names can now
+	  be posted concurrently.
+                </p>
+        <p>
+
+          <strong>NSNumber:</strong>
+          Corrected hash calculation so that equal numeric values
+          represented by different NSNumber types produce equal
+          hashes, as required by the equality contract. Improved
+          distribution of hashes for fractional values and
+          handling of non-finite values.
+                </p>
+        <p>
+
+          <strong>NSOperation:</strong>
+          Improved portability of operation handling with blocks
+          and ARC. Added GSBoxWeak, a GNUstep additions utility
+          providing zeroing weak-reference behaviour on systems
+          without ARC. Added GSOperation as a lightweight,
+          portable alternative to NSBlockOperation, and delegate
+          methods as a portable alternative to block-based
+          completion handlers.
+                </p>
+        <p>
+
+	  <strong>NSOrderedSet</strong>
+	  Corrected range and index validation so that invalid indexes
+	  raise NSRangeException. Updated locale-related method declarations
+	  to use the correct parameter types and nullability.
+                </p>
+        <p>
+
+          <strong>NSPathUtilities:</strong>
+          Added support for XDG user directory configuration through
+          the standard user-dirs.dirs file. GNUstep configuration
+          values take precedence over XDG values. Also added
+          GSLocalizedUserDirs() to identify user directories whose
+          physical names have been localized; necessary information
+          since the OpenStep/Apple behaviour is not to automatically
+          localize user directory paths.
+                </p>
+        <p>
+
+          <strong>NSPointerArray:</strong>
+          Corrected -compact so that non-nil pointers are retained
+          in their original order and trailing slots are cleared.
+                </p>
+        <p>
+
+          <strong>NSPredicate and NSExpression:</strong>
+          Improved expression parsing and function support. Added
+          the uppercase:, lowercase: and now functions, and support
+          for the colon form of function calls used by Apple Foundation.
+          Corrected handling of variadic arguments to expression
+          format strings so that string arguments are substituted
+          as constants rather than being interpreted as key paths.
+                </p>
+        <p>
+
+          <strong>NSProcessInfo:</strong>
+          Improved process initialization to use the process
+          environment when no explicit environment is supplied,
+          including correct propagation of the environment
+          passed to the Android initialization interface.
+	  Implemented -systemUptime using clock_gettime(CLOCK_BOOTTIME)
+	  where other mechanisms are not available.
+                </p>
+        <p>
+
+          <strong>NSProgress:</strong>
+          Implemented pausing and resuming of progress reporting, including
+          the pausable property and associated handlers. Child progress
+          objects now follow the paused, resumed and cancelled state of
+          their parent. Completion handling, pending unit counts,
+          current progress management and Key-Value Observing notifications
+          have been improved. Added delegate-based notification support
+          through the GNUstep additions API, providing a portable
+          alternative to block-based handlers.
+                </p>
+        <p>
+
+          <strong>NSRunLoop and NSTimer:</strong>
+          Replaced the array-based timer management implementation
+          with a min-heap, improving timer lookup and firing
+          performance, particularly when many timers are registered.
+          Timer handling across multiple run-loop modes has also
+          been improved. A run loop is now limited to 64 modes to permit
+	  more efficient mode handling using a 64bit mask.
+                </p>
+        <p>
+
+          <strong>NSScanner:</strong>
+          Implemented -scanDecimal:, -scanHexDouble: and -scanHexFloat:.
+          Improved scanning of floating-point values so that long integer
+          portions retain their correct magnitude rather than losing
+          precision when they exceed the mantissa limit.
+                </p>
+        <p>
+
+	  <strong>NSSet</strong>
+	  Improved performance for sets containing small numbers of objects,
+	  together with improvements to weak-reference handling.
+                </p>
+        <p>
+
+          <strong>NSSortDescriptor:</strong>
+          Corrected comparator block ownership by copying
+          comparator blocks rather than retaining them. This
+          prevents descriptors created with stack blocks from
+          retaining invalid references after the calling scope
+          has ended.
+                </p>
+        <p>
+
+          <strong>NSStream:</strong>
+          Improved socket stream handling so that a stream does not report
+	  space available after the peer has closed the connection on Windows.
+	  Improved TLS stream handling, including correct handling of
+	  server-name configuration and certificate verification when
+	  connecting to hosts specified by IP address.
+                </p>
+        <p>
+
+          <strong>NSString:</strong>
+          Improved string construction by allowing
+          +stringWithString: to return a shared copy where
+          appropriate, avoiding unnecessary allocation for
+          immutable strings. Added further safeguards when
+          handling composed-character sequence ranges.
+                </p>
+        <p>
+
+          <strong>NSTask:</strong>
+	  Use posix_spawn is available (better at multithreading).
+          Corrected child-process signal-mask handling so that
+          processes launched through either posix_spawn or the
+          fork fallback start with an empty signal mask. This
+          prevents signals blocked in the parent thread from
+          being inherited by the child and interfering with
+          process termination. Also corrected executable
+          lookup when PATH is absent.
+                </p>
+        <p>
+
+          <strong>NSThread and NSRunLoop:</strong>
+          Added eventfd-based inter-thread signalling on Linux
+          where available, reducing the number of file
+          descriptors required for thread communication and
+          avoiding the overhead of pipe-based signalling.
+                </p>
+        <p>
+
+          <strong>NSUnarchiver:</strong>
+          Improved compatibility when decoding archived
+          character values into wider integer types, preserving
+          the sign of the original value. This fixes decoding
+          compatibility issues involving BOOL values across
+          different Objective-C runtimes, particularly on
+          Windows.
+                </p>
+        <p>
+
+          <strong>NSURLConnection, NSURLProtocol:</strong>
+          Improved scheduling of URL connections and their associated
+          streams through a shared run-loop scheduling utility.
+          Stream scheduling now follows the scheduling of the owning
+          connection. This improves consistency when connections are
+          scheduled in multiple run-loop modes.
+                </p>
+        <p>
+
+          <strong>NSURLConnection, NSURLHandle and GSTLS:</strong>
+          Improved TLS certificate verification when connecting to
+          HTTPS URLs using an IP address as the host. Address
+          identification now uses address parsing rather than relying
+          on the first character of the host string. Added checks
+          against incorrectly configured TLS server names, requiring
+          callers to explicitly supply the hostname when opening
+          TLS streams or file handles.
+                </p>
+        <p>
+
+          <strong>NSURLSession:</strong>
+          Changed the implementation to drive libcurl&apos;s multi interface
+          from a dedicated NSThread and NSRunLoop rather than depending
+          on libdispatch. Socket readiness is now monitored using
+          run-loop descriptor watchers on Unix-like systems and
+          appropriate event watchers on Windows. This removes the
+          libdispatch build dependency, allowing NSURLSession to be
+          built whenever libcurl is available. Additional session
+	  invalidation and lifecycle tests have been added.
+                </p>
+        <p>
+
+          <strong>NSUserDefaults:</strong>
+          Corrected volatile-domain replacement behaviour and
+          ensured that changes to the defaults search list,
+          registered defaults and volatile domains generate
+          the appropriate notifications.<br />
+          Changed NSUserDefaultsDidChangeNotification delivery
+          so that notifications are deferred until -synchronize
+          is called, allowing applications to make multiple
+          changes without immediate notification interruptions.
+                </p>
+        <p>
+
+          <strong>NSZone:</strong>
+          Clarified allocation failure behaviour and made
+          allocation functions consistently return NULL on
+          failure rather than raising exceptions. Removed
+          outdated garbage-collection documentation.
+                </p>
+        <p>
+
+          <strong>GSMime:</strong>
+          Corrected MIME header encoding of otherwise illegal
+          characters and removed an initialization dependency
+          between GSMimeParser and GSMimeDocument that could
+          cause deadlocks when the classes were first used
+          concurrently.
+                </p>
+        <p>
+
+	  <strong>GSMinHeap</strong>
+	  Added a min-heap implementation and associated tests.
+	  This is used internally but is available as a GNUstep addition.
+                </p>
+        <p>
+
+	  <strong>GSOperation</strong>
+	  A portable lightweight operation implementation available as a
+	  GNUstep addition to make it easier for Apple developers to write
+	  portable code.
+                </p>
+        <p>
+
+	  <strong>GSXML</strong> Corrected memory management when
+	  applying XSLT stylesheets, fixing a memory leak.
+	  Simplified parts of the implementation and improved tests.
+                </p>
+        <p>
+
+          <strong>Tools and documentation:</strong>
+          Improved reproducibility of generated documentation
+          by supporting SOURCE_DATE_EPOCH and
+          SOURCE_AUTHOR_CREDIT. Added generated-date and
+          author-credit support to the autogsdoc output
+          infrastructure.<br />
+	  Improved html output formatting using stylesheets.<br />
+	  Handle Objective-C 2.0 features and common macros for
+	  dealing with non-portable Apple code.
+                </p>
+        <p>
+
+          Numerous additional fixes have been made to memory
+          management, thread safety, portability, initialization
+          and test coverage throughout the library.<br />
+	  All testcases now pass when built with address sanitisation and
+	  leak detection enabled (using GNUSTEP_WITH_ASAN=1 in the environment)
+	  using the gcc compiler (they also pass when using clang, but the
+	  leak checking with gcc is stricter, so it&apos;s a more rigorous test).
+	        </p>
+        <p>
+
+	  This base library release is partnered with gnustep-make 2.9.4<br />
+	  These versions bump the oldest supported version of gcc to 4.9.4
+	  which is the first gcc compiler version to fully support
+	  Objective-C 2.0 and that is now the targetted standard for
+	  GNUstep portability/compatibility.<br />
+	  NB. Apple gradually added more features after 2.0 and you can&apos;t
+	  write portable code using those features.<br />
+	  One useful addition Apple made was zeroing weak references, and
+	  while you can&apos;t have portable code  expect compiler support for
+	  that, GNUstep does provide support in the form of the low level
+	  runtime functions that implement zeroing weak references, working
+	  implementations of the collection classes which use them, and an
+	  additional portable class (GSBoxWeak) to store a weak reference.
+	        </p>
+        <p>
+<strong>Time zone data</strong>
+	  As usual, this release contains updated time zone data (Nov 2026)
+	  which will be used if your system does not provide suitable time
+	  zone data files.
+	        </p>
+
+	        <h2><a name="001002000000">Version 1.31.1</a></h2>
+        <p>
+
+                </p>
+        <p>
+Bugfix realese correcting a missing KVO method when using the
 	ng runtime and an error in weak referece support when using the
 	gnu runtime.
                 </p>
 
-	        <h2><a name="001002000000">Version 1.31.0</a></h2>
+	        <h2><a name="001003000000">Version 1.31.0</a></h2>
         <p>
 
                 </p>
@@ -118,7 +590,7 @@ Several symbols (variables and functions) which were accidentally
 Updated to work with recent versions of autoconf.
 	        </p>
 
-	        <h2><a name="001003000000">Version 1.30.0</a></h2>
+	        <h2><a name="001004000000">Version 1.30.0</a></h2>
         <p>
 
                 </p>
@@ -166,14 +638,14 @@ Updated to work with recent versions of autoconf.
 	NSXMLNode returns NSError on failure to evaluate xpath expression.<br />
 	gnustep_global_lock and GSLazyLock deprecated for removal in next release.
       
-	        <h2><a name="001004000000">Version 1.29.0</a></h2>
+	        <h2><a name="001005000000">Version 1.29.0</a></h2>
         <p>
 
           Bugfix release to increment library version number to reflect ABI
           changes which should have been noticed before 1.28.1 release.
                 </p>
 
-	        <h2><a name="001005000000">Version 1.28.1</a></h2>
+	        <h2><a name="001006000000">Version 1.28.1</a></h2>
         <p>
 
           Aside from an assortment of bugfixes, this release includes a lot of
@@ -262,7 +734,7 @@ Updated to work with recent versions of autoconf.
         Skip GSInetServerStream based testcases on win32<br />
 
       
-	        <h2><a name="001006000000">Version 1.27.0</a></h2>
+	        <h2><a name="001007000000">Version 1.27.0</a></h2>
         <p>
 
           Aside from an assortment of bugfixes, this release includes a lot of
@@ -396,7 +868,7 @@ discard any other options already set.<br />
         Added NSURLQueryItem implementation.
                 </p>
 
-	        <h2><a name="001007000000">Version 1.26.0</a></h2>
+	        <h2><a name="001008000000">Version 1.26.0</a></h2>
         <p>
 A new stable release.<br />
 	Improve utf8 validity checks.<br />
@@ -432,7 +904,7 @@ A new stable release.<br />
 	most recent international timezone data.
 	        </p>
 
-	        <h2><a name="001008000000">Version 1.25.1</a></h2>
+	        <h2><a name="001009000000">Version 1.25.1</a></h2>
         <p>
 A new stable release.<br />
         Unicode fixes for characters outside the base plane<br />
@@ -447,7 +919,7 @@ A new stable release.<br />
         most recent international timezone data.
                 </p>
 
-	        <h2><a name="001009000000">Version 1.25.0</a></h2>
+	        <h2><a name="001010000000">Version 1.25.0</a></h2>
         <p>
 A new stable release.<br />
         Removes garbage collection support (though for now the
@@ -465,7 +937,7 @@ A new stable release.<br />
         most recent international timezone data.
                 </p>
 
-	        <h2><a name="001010000000">Version 1.24.9</a></h2>
+	        <h2><a name="001011000000">Version 1.24.9</a></h2>
         <p>
 A new stable (bugfix) release.<br />
         Niels added support for generics.<br />
@@ -477,7 +949,7 @@ A new stable (bugfix) release.<br />
         most recent international timezone data.
                 </p>
 
-	        <h2><a name="001011000000">Version 1.24.8</a></h2>
+	        <h2><a name="001012000000">Version 1.24.8</a></h2>
         <p>
 A new stable (bugfix) release.<br />
         The release contains a variety of bugfixes as well as some
@@ -492,7 +964,7 @@ A new stable (bugfix) release.<br />
         most recent international timezone data.
                 </p>
 
-	        <h2><a name="001012000000">Version 1.24.7</a></h2>
+	        <h2><a name="001013000000">Version 1.24.7</a></h2>
         <p>
 A new stable (bugfix) release.<br />
         The release has various platform/portability tweaks, as
@@ -503,7 +975,7 @@ A new stable (bugfix) release.<br />
         international timezone data.
                 </p>
 
-	        <h2><a name="001013000000">Version 1.24.6</a></h2>
+	        <h2><a name="001014000000">Version 1.24.6</a></h2>
         <p>
 A new stable (bugfix) release.<br />
         This release contains a new class (NSUUID) and several
@@ -514,7 +986,7 @@ A new stable (bugfix) release.<br />
         well as a variety of bugfixes.
                 </p>
 
-	        <h2><a name="001014000000">Version 1.24.5</a></h2>
+	        <h2><a name="001015000000">Version 1.24.5</a></h2>
         <p>
 A new stable (bugfix) release.<br />
         The main reason for this version is to release a collection of minor
@@ -531,7 +1003,7 @@ A new stable (bugfix) release.<br />
         Timezone data was updated for this release.
                 </p>
 
-	        <h2><a name="001015000000">Version 1.24.4</a></h2>
+	        <h2><a name="001016000000">Version 1.24.4</a></h2>
         <p>
 A new stable (bugfix) release.<br />
         The main reason for this version is the inclusion of the latest
@@ -548,7 +1020,7 @@ A new stable (bugfix) release.<br />
         performance of large collections.
                 </p>
 
-	        <h2><a name="001016000000">Version 1.24.3</a></h2>
+	        <h2><a name="001017000000">Version 1.24.3</a></h2>
         <p>
 A new stable release.<br />
 	Many changes in this version are behavior updates/improvements
@@ -576,7 +1048,7 @@ The main changes are:<br />
 	Many, many minor bugfixes and tweaks.
 	        </p>
 
-	        <h2><a name="001017000000">Version 1.24.0</a></h2>
+	        <h2><a name="001018000000">Version 1.24.0</a></h2>
         <p>
 A new stable release.<br />
 	Most changes in this version are behavior updates/improvements
@@ -607,7 +1079,7 @@ One this that didn&apos;t make it into this release was functioning
 	we hope/expect these to be ready soon.
 	        </p>
 
-	        <h2><a name="001018000000">Version 1.23.0</a></h2>
+	        <h2><a name="001019000000">Version 1.23.0</a></h2>
         <p>
 A new stable release with many minor bugfixes and tweaks.<br />
 	The main changes however are David Chisnall&apos;s work adding support
@@ -633,7 +1105,7 @@ An important point to note is that this is the last release to
 	are no longer used in practice.
 	        </p>
 
-	        <h2><a name="001019000000">Version 1.22.0</a></h2>
+	        <h2><a name="001020000000">Version 1.22.0</a></h2>
         <p>
 A new stable release with many updates and changes. In addition
 	to many new classes and methods, there is now a regression test
@@ -716,7 +1188,7 @@ In addition, base now
           </dd>
         </dl>
 
-	        <h2><a name="001020000000">Version 1.21.1</a></h2>
+	        <h2><a name="001021000000">Version 1.21.1</a></h2>
         <p>
 This is an unstable snapshot release but is functionally
 	identical to the 1.20-1 stable bugfix release, made to ensure
@@ -804,7 +1276,7 @@ This is an unstable snapshot release but is functionally
           </dd>
         </dl>
 
-	        <h2><a name="001021000000">Version 1.21.0</a></h2>
+	        <h2><a name="001022000000">Version 1.21.0</a></h2>
         <p>
 This is an unstable release synchronized with the 1.20.0
 	  stable release. There have been major changes
@@ -866,7 +1338,7 @@ This is an unstable release synchronized with the 1.20.0
           </dd>
         </dl>
 
-	        <h2><a name="001022000000">Version 1.19.3</a></h2>
+	        <h2><a name="001023000000">Version 1.19.3</a></h2>
         <p>
 This is a new unstable snapshot release of the base library
 	almost identical to 1.19.2 but containing a bugfix for the
@@ -878,7 +1350,7 @@ This is a new unstable snapshot release of the base library
 	possible to reliably build a URL string from its component parts.
 	        </p>
 
-	        <h2><a name="001023000000">Version 1.19.2</a></h2>
+	        <h2><a name="001024000000">Version 1.19.2</a></h2>
         <p>
 This is a new unstable snapshot release of the base library.
 	It may contain minor binary incompatibilities with the previous
@@ -948,7 +1420,7 @@ This is primarily intended as a bugfix release prior to major
           </dd>
         </dl>
 
-	        <h2><a name="001024000000">Version 1.19.1</a></h2>
+	        <h2><a name="001025000000">Version 1.19.1</a></h2>
         <p>
 A great deal of improvements have occurred recently.  This includes
 	many improvements in garbage collection (first to get it working again).
@@ -1001,7 +1473,7 @@ A great deal of improvements have occurred recently.  This includes
           </dd>
         </dl>
 
-	        <h2><a name="001025000000">Version 1.19.0</a></h2>
+	        <h2><a name="001026000000">Version 1.19.0</a></h2>
         <p>
  
           This is a new unstable release of the base library.  Note that
@@ -1062,7 +1534,7 @@ A great deal of improvements have occurred recently.  This includes
           </dd>
         </dl>
 
-	        <h2><a name="001026000000">Version 1.15.4</a></h2>
+	        <h2><a name="001027000000">Version 1.15.4</a></h2>
         <p>
  
           This is an unstable release.
@@ -1230,7 +1702,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </li>
         </ul>
 
-	        <h2><a name="001027000000">Version 1.15.3</a></h2>
+	        <h2><a name="001028000000">Version 1.15.3</a></h2>
         <p>
  
           This is an unstable release.
@@ -1264,7 +1736,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001028000000">Version 1.15.2</a></h2>
+	        <h2><a name="001029000000">Version 1.15.2</a></h2>
         <p>
  
           This is an unstable release. Bug fixes include improved thread
@@ -1291,7 +1763,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001029000000">Version 1.15.1</a></h2>
+	        <h2><a name="001030000000">Version 1.15.1</a></h2>
         <p>
  
           This is an unstable release. There have been many bug fixes, but
@@ -1332,7 +1804,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001030000000">Version 1.15.0</a></h2>
+	        <h2><a name="001031000000">Version 1.15.0</a></h2>
         <p>
  
           This is an unstable release from 1.14.0.  It is otherwise
@@ -1340,7 +1812,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
 	  may not be forward compatible with previous 1.15 releases.
 	        </p>
 
-	        <h2><a name="001031000000">Version 1.14.0</a></h2>
+	        <h2><a name="001032000000">Version 1.14.0</a></h2>
         <p>
  
           This is a stable release ... all programs linked with earlier
@@ -1415,7 +1887,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001032000000">Version 1.13.1</a></h2>
+	        <h2><a name="001033000000">Version 1.13.1</a></h2>
         <p>
  
           This is a bugfix release improving the stability and security
@@ -1498,7 +1970,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001033000000">Version 1.13.0</a></h2>
+	        <h2><a name="001034000000">Version 1.13.0</a></h2>
         <p>
  
           Several sets of classes have been added for dealing with URLs and
@@ -1590,7 +2062,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001034000000">Version 1.12.0</a></h2>
+	        <h2><a name="001035000000">Version 1.12.0</a></h2>
         <p>
  There have been a number of API changes and several
 	methods have been depreciated in this release. Although
@@ -1704,7 +2176,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001035000000">Version 1.11.2</a></h2>
+	        <h2><a name="001036000000">Version 1.11.2</a></h2>
         <dl>
           <dt>GNUstep.conf and relocation</dt>
           <dd>
@@ -1743,7 +2215,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001036000000">Version 1.11.1</a></h2>
+	        <h2><a name="001037000000">Version 1.11.1</a></h2>
         <dl>
           <dt>NSSortDescriptor</dt>
           <dd>
@@ -1768,7 +2240,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001037000000">Version 1.11.0</a></h2>
+	        <h2><a name="001038000000">Version 1.11.0</a></h2>
         <p>
 
 	    The interface version of the base library has changed in
@@ -1864,13 +2336,13 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001038000000">Version 1.10.3</a></h2>
+	        <h2><a name="001039000000">Version 1.10.3</a></h2>
         <p>
 
 	This release includes a few minor bug fixes.
 	        </p>
 
-	        <h2><a name="001039000000">Version 1.10.2</a></h2>
+	        <h2><a name="001040000000">Version 1.10.2</a></h2>
         <p>
 
 	This release is most likely the last release in this series,
@@ -1933,7 +2405,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001040000000">Version 1.10.1</a></h2>
+	        <h2><a name="001041000000">Version 1.10.1</a></h2>
         <p>
 
 	        </p>
@@ -1974,7 +2446,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001041000000">Version 1.10.0</a></h2>
+	        <h2><a name="001042000000">Version 1.10.0</a></h2>
         <p>
 
 	        </p>
@@ -2024,7 +2496,7 @@ The TODO list for MacOS-X 10.5 compatibility follows,
           </dd>
         </dl>
 
-	        <h2><a name="001042000000">Version 1.9.2</a></h2>
+	        <h2><a name="001043000000">Version 1.9.2</a></h2>
         <p>
 
 	        </p>

@@ -120,7 +120,8 @@
     );
     "(NSURLSessionDataDelegate)" = (
 	"-URLSession:dataTask:didReceiveData:",
-	"-URLSession:dataTask:didReceiveResponse:completionHandler:"
+	"-URLSession:dataTask:didReceiveResponse:completionHandler:",
+	"-URLSession:dataTask:didReceiveResponse:"
     );
     "(NSURLSessionDelegate)" = (
 	"-URLSession:didBecomeInvalidWithError:",
@@ -137,7 +138,9 @@
 	"-URLSession:task:didReceiveChallenge:completionHandler:",
 	"-URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:",
 	"-URLSession:task:willPerformHTTPRedirection:newRequest:completionHandler:",
-	"-URLSession:task:needNewBodyStream:"
+	"-URLSession:task:willRedirectToResponse:newRequest:",
+	"-URLSession:task:needNewBodyStream:",
+	"-URLSession:taskNeedsNewBodyStream:"
     );
     "(NSUserActivityDelegate)" = (
 	"-userActivityWillSave:",
@@ -153,6 +156,17 @@
     );
     "(RunLoopEvents)" = (
 	"-receivedEvent:type:extra:forMode:"
+    );
+    GSOperation = (
+	"-addOperationTarget:performSelector:",
+	"-addOperationTarget:performSelector:withObject:",
+	"-getTarget:selector:object:result:ofItem:",
+	"-initTarget:selector:object:",
+	"-itemCount",
+	"-setObject:atIndex:",
+	"-setSelector:atIndex:",
+	"-setResult:atIndex:",
+	"-setTarget:atIndex:"
     );
     NSAffineTransform = (
 	"+transform",
@@ -674,6 +688,7 @@
 	"-removeRequestMode:",
 	"-removeRunLoop:",
 	"-replyTimeout",
+	"-requestMode",
 	"-requestModes",
 	"-requestTimeout",
 	"-rootObject",
@@ -708,6 +723,7 @@
 	"+dataWithData:",
 	"-initWithBase64EncodedData:options:",
 	"-initWithBase64EncodedString:options:",
+	"-initWithBytesNoCopy:length:freeFunction:",
 	"-initWithBytesNoCopy:length:deallocator:",
 	"-initWithBytes:length:",
 	"-initWithBytesNoCopy:length:",
@@ -1028,6 +1044,7 @@
 	"-descriptionWithLocale:indent:",
 	"-enumerateKeysAndObjectsUsingBlock:",
 	"-enumerateKeysAndObjectsWithOptions:usingBlock:",
+	"-getObjects:andKeys:count:",
 	"-getObjects:andKeys:",
 	"-init",
 	"-initWithContentsOfFile:",
@@ -1163,6 +1180,9 @@
 	"+expressionForAggregate:",
 	"+expressionForUnionSet:with:",
 	"+expressionForMinusSet:with:",
+	"+expressionForSubquery:usingIteratorVariable:predicate:",
+	"+expressionForFunction:selectorName:arguments:",
+	"+expressionForFetch:context:countOnly:",
 	"+expressionWithFormat:,...",
 	"+expressionWithFormat:arguments:",
 	"+expressionWithFormat:argumentArray:",
@@ -1177,7 +1197,11 @@
 	"-variable",
 	"-collection",
 	"-leftExpression",
-	"-rightExpression"
+	"-predicate",
+	"-rightExpression",
+	"-requestExpression",
+	"-contextExpression",
+	"-isCountOnlyRequest"
     );
     NSExtensionContext = (
 	"-setInputItems:",
@@ -1495,6 +1519,7 @@
 	"-addresses"
     );
     "NSHost(GNUstep)" = (
+	"+cachedHostWithName:",
 	"+localHost"
     );
     NSISO8601DateFormatter = (
@@ -1535,6 +1560,12 @@
 	"-enumerateIndexesInRange:options:usingBlock:",
 	"-enumerateIndexesUsingBlock:",
 	"-enumerateIndexesWithOptions:usingBlock:",
+	"-indexPassingTest:",
+	"-indexWithOptions:passingTest:",
+	"-indexInRange:options:passingTest:",
+	"-indexesPassingTest:",
+	"-indexesWithOptions:passingTest:",
+	"-indexesInRange:options:passingTest:",
 	"-enumerateRangesInRange:options:usingBlock:",
 	"-enumerateRangesUsingBlock:",
 	"-enumerateRangesWithOptions:usingBlock:",
@@ -2410,6 +2441,10 @@
     "NSObject(GNUstep)" = (
 	"+enableDoubleReleaseCheck:"
     );
+    "NSObject(GSOperationCompletion)" = (
+	"-operationCompleted",
+	"-shouldStopOperation:afterItemAt:completedWith:"
+    );
     "NSObject(GSTraceLocks)" = (
 	"+shouldCreateTraceableLocks:",
 	"+tracedCondition",
@@ -2596,6 +2631,13 @@
     "NSObject(NSPortDelegateMethods)" = (
 	"-handlePortMessage:"
     );
+    "NSObject(NSScripting)" = (
+	"-scriptingProperties",
+	"-setScriptingProperties:",
+	"-scriptingValueForSpecifier:",
+	"-copyScriptingValue:forKey:withProperties:",
+	"-newScriptingObjectOfClass:forValueForKey:withContentsValue:properties:"
+    );
     "NSObject(NSSpellServerDelegate)" = (
 	"-spellServer:findMisspelledWordInString:language:wordCount:countOnly:",
 	"-spellServer:suggestGuessesForWord:inLanguage:",
@@ -2704,12 +2746,19 @@
 	"-threadPriority",
 	"-waitUntilFinished"
     );
+    "NSOperation(GNUstep)" = (
+	"+operationTarget:performSelector:",
+	"+operationTarget:performSelector:withObject:",
+	"-delegate",
+	"-setDelegate:"
+    );
     NSOperationQueue = (
 	"+currentQueue",
 	"+mainQueue",
 	"-addOperation:",
 	"-addOperations:waitUntilFinished:",
 	"-addOperationWithBlock:",
+	"-addOperationWithInvocation:",
 	"-cancelAllOperations",
 	"-isSuspended",
 	"-maxConcurrentOperationCount",
@@ -2986,12 +3035,16 @@
 	"-setCancellable:",
 	"-isCancelled",
 	"-cancel",
+	"-cancellationHandler",
 	"-setCancellationHandler:",
 	"-isPausable",
+	"-setPausable:",
 	"-isPaused",
 	"-pause",
+	"-pausingHandler",
 	"-setPausingHandler:",
 	"-resume",
+	"-resumingHandler",
 	"-setResumingHandler:",
 	"-isIndeterminate",
 	"-setKind:",
@@ -3110,8 +3163,14 @@
 	"-runUntilDate:"
     );
     "NSRunLoop(GNUstepExtensions)" = (
+	"-addCommonMode:",
 	"-addEvent:type:watcher:forMode:",
-	"-removeEvent:type:forMode:all:"
+	"-allModes",
+	"-getCFRunLoop",
+	"-isWaiting",
+	"-removeEvent:type:forMode:all:",
+	"-stop",
+	"-wake"
     );
     "NSRunLoop(OPENSTEP)" = (
 	"-addPort:forMode:",
@@ -3323,6 +3382,12 @@
 	"-capitalizedString",
 	"-lowercaseString",
 	"-uppercaseString",
+	"-localizedCapitalizedString",
+	"-localizedLowercaseString",
+	"-localizedUppercaseString",
+	"-uppercaseStringWithLocale:",
+	"-lowercaseStringWithLocale:",
+	"-capitalizedStringWithLocale:",
 	"-cString",
 	"-cStringUsingEncoding:",
 	"-getCString:maxLength:encoding:",
@@ -3568,6 +3633,7 @@
 	"-initWithFireDate:interval:repeats:block:"
     );
     NSURL = (
+	"-init",
 	"+fileURLWithPath:",
 	"+fileURLWithPathComponents:",
 	"+fileURLWithPath:isDirectory:",
@@ -3859,6 +3925,8 @@
 	"-downloadTaskWithRequest:",
 	"-downloadTaskWithURL:",
 	"-downloadTaskWithResumeData:",
+	"-allTasks",
+	"-tasksOfKind:",
 	"-getTasksWithCompletionHandler:",
 	"-getAllTasksWithCompletionHandler:",
 	"-delegateQueue",
@@ -3925,6 +3993,9 @@
 	"-progress",
 	"-response",
 	"-resume",
+	"-resumeWithRedirectRequest:",
+	"-resumeWithBodyStream:",
+	"-resumeWithResponseDisposition:",
 	"-setDelegate:",
 	"-setEarliestBeginDate:",
 	"-setPriority:",
@@ -4321,35 +4392,44 @@
 	"-setSubtitle:",
 	"-informativeText",
 	"-setInformativeText:",
+	"-hasActionButton",
+	"-setHasActionButton:",
 	"-actionButtonTitle",
 	"-setActionButtonTitle:",
-	"-userInfo",
-	"-setUserInfo:",
+	"-otherButtonTitle",
+	"-setOtherButtonTitle:",
 	"-deliveryDate",
 	"-setDeliveryDate:",
-	"-deliveryTimeZone",
-	"-setDeliveryTimeZone:",
+	"-actualDeliveryDate",
+	"-setActualDeliveryDate:",
 	"-deliveryRepeatInterval",
 	"-setDeliveryRepeatInterval:",
-	"-actualDeliveryDate",
+	"-deliveryTimeZone",
+	"-setDeliveryTimeZone:",
 	"-isPresented",
 	"-isRemote",
 	"-soundName",
 	"-setSoundName:",
-	"-hasActionButton",
-	"-setHasActionButton:",
 	"-activationType",
-	"-otherButtonTitle",
-	"-setOtherButtonTitle:",
-	"-identifier",
-	"-setIdentifier:",
+	"-userInfo",
+	"-setUserInfo:",
 	"-contentImage",
 	"-setContentImage:",
+	"-identifier",
+	"-setIdentifier:",
 	"-hasReplyButton",
 	"-setHasReplyButton:",
+	"-response",
 	"-responsePlaceholder",
 	"-setResponsePlaceholder:",
-	"-response"
+	"-additionalActivationAction",
+	"-additionalActions",
+	"-setAdditionalActions:"
+    );
+    NSUserNotificationAction = (
+	"-identifier",
+	"-title",
+	"+actionWithIdentifier:title:"
     );
     NSUserNotificationCenter = (
 	"+defaultUserNotificationCenter",

@@ -1105,6 +1105,11 @@
 	"-pathForSoundResource:"
     );
     NSButton = (
+	"+buttonWithTitle:target:action:",
+	"+buttonWithImage:target:action:",
+	"+buttonWithTitle:image:target:action:",
+	"+checkboxWithTitle:target:action:",
+	"+radioButtonWithTitle:target:action:",
 	"-setButtonType:",
 	"-setHighlightsBy:",
 	"-setShowsStateBy:",
@@ -1145,7 +1150,11 @@
 	"-setKeyEquivalentModifierMask:",
 	"-performKeyEquivalent:",
 	"-setSound:",
-	"-sound"
+	"-sound",
+	"-bezelColor",
+	"-setBezelColor:",
+	"-contentTintColor",
+	"-setContentTintColor:"
     );
     NSButtonCell = (
 	"-alternateTitle",
@@ -1189,6 +1198,10 @@
 	"-setImageDimsWhenDisabled:",
 	"-backgroundColor",
 	"-setBackgroundColor:",
+	"-bezelColor",
+	"-setBezelColor:",
+	"-contentTintColor",
+	"-setContentTintColor:",
 	"-drawBezelWithFrame:inView:",
 	"-drawImage:withFrame:inView:",
 	"-drawTitle:withFrame:inView:",
@@ -1279,6 +1292,12 @@
 	"-setLineBreakMode:",
 	"-setUsesSingleLineMode:",
 	"-usesSingleLineMode",
+	"-drawWithExpansionFrame:inView:",
+	"-expansionFrameWithFrame:inView:",
+	"-wantsNotificationForMarkedText",
+	"-fieldEditorForView:",
+	"-drawFocusRingMaskWithFrame:inView:",
+	"-focusRingMaskBoundsForFrame:inView:",
 	"-action",
 	"-isContinuous",
 	"-sendActionOn:",
@@ -1519,6 +1538,8 @@
 	"-draggingImageComponents",
 	"-setSelected:",
 	"-isSelected",
+	"-highlightState",
+	"-setHighlightState:",
 	"-textField",
 	"-setTextField:",
 	"-imageView",
@@ -3065,6 +3086,8 @@
 	"-recache",
 	"-setFlipped:",
 	"-isFlipped",
+	"-setTemplate:",
+	"-isTemplate",
 	"-setDelegate:",
 	"-delegate",
 	"-TIFFRepresentation",
@@ -3142,6 +3165,8 @@
 	"-setAnimates:",
 	"-allowsCutCopyPaste",
 	"-setAllowsCutCopyPaste:",
+	"-contentTintColor",
+	"-setContentTintColor:",
 	"+imageViewWithImage:"
     );
     "NSImageView(GNUstep)" = (
@@ -3195,6 +3220,11 @@
 	"-secondAttribute",
 	"-multiplier",
 	"-constant",
+	"-setConstant:",
+	"-identifier",
+	"-setIdentifier:",
+	"-shouldBeArchived",
+	"-setShouldBeArchived:",
 	"-firstAnchor",
 	"-secondAnchor",
 	"-priority",
@@ -3320,6 +3350,7 @@
 	"-setWarningValue:",
 	"-warningValue",
 	"-style",
+	"-levelIndicatorStyle",
 	"-setLevelIndicatorStyle:",
 	"-numberOfMajorTickMarks",
 	"-setNumberOfMajorTickMarks:",
@@ -3781,6 +3812,15 @@
 	"-browser:sizeToFitWidthOfColumn:",
 	"-browserColumnConfigurationDidChange:",
 	"-browser:canDragRowsWithIndexes:inColumn:withEvent:",
+	"-browser:draggingImageForRowsWithIndexes:inColumn:withEvent:offset:",
+	"-browser:writeRowsWithIndexes:inColumn:toPasteboard:",
+	"-browser:namesOfPromisedFilesDroppedAtDestination:forDraggedRowsWithIndexes:inColumn:",
+	"-browser:validateDrop:proposedRow:column:dropOperation:",
+	"-browser:acceptDrop:atRow:column:dropOperation:",
+	"-browser:typeSelectStringForRow:inColumn:",
+	"-browser:shouldTypeSelectForEvent:withCurrentSearchString:",
+	"-browser:nextTypeSelectMatchFromRow:toRow:inColumn:forString:",
+	"-browser:shouldShowCellExpansionForRow:column:",
 	"-browser:numberOfChildrenOfItem:",
 	"-browser:child:ofItem:",
 	"-browser:isLeafItem:",
@@ -3790,7 +3830,9 @@
 	"-rootItemForBrowser:",
 	"-browser:previewViewControllerForLeafItem:",
 	"-browser:headerViewControllerForItem:",
-	"-browser:didChangeLastColumn:toColumn:"
+	"-browser:didChangeLastColumn:toColumn:",
+	"-browser:heightOfRow:inColumn:",
+	"-browser:selectionIndexesForProposedSelection:inColumn:"
     );
     "NSObject(NSComboBoxCellDataSource)" = (
 	"-numberOfItemsInComboBoxCell:",
@@ -4180,6 +4222,7 @@
     );
     NSOutlineView = (
 	"-autoResizesOutlineColumn",
+	"-autoresizesOutlineColumn",
 	"-autosaveExpandedItems",
 	"-collapseItem:",
 	"-collapseItem:collapseChildren:",
@@ -4405,7 +4448,9 @@
 	"-placeholderAttributedString",
 	"-setPlaceholderAttributedString:",
 	"-placeholderString",
-	"-setPlaceholderString:"
+	"-setPlaceholderString:",
+	"-isEditable",
+	"-setEditable:"
     );
     NSPathControlItem = (
 	"-URL",
@@ -4763,6 +4808,16 @@
 	"-rightMouseDragged:",
 	"-rightMouseUp:",
 	"-scrollWheel:",
+	"-cursorUpdate:",
+	"-magnifyWithEvent:",
+	"-rotateWithEvent:",
+	"-swipeWithEvent:",
+	"-touchesBeganWithEvent:",
+	"-touchesMovedWithEvent:",
+	"-touchesEndedWithEvent:",
+	"-touchesCancelledWithEvent:",
+	"-smartMagnifyWithEvent:",
+	"-pressureChangeWithEvent:",
 	"-validRequestorForSendType:returnType:",
 	"-encodeWithCoder:",
 	"-initWithCoder:",
@@ -4779,7 +4834,9 @@
 	"-shouldBeTreatedAsInkEvent:",
 	"-presentError:",
 	"-presentError:modalForWindow:delegate:didPresentSelector:contextInfo:",
-	"-willPresentError:"
+	"-willPresentError:",
+	"-validateProposedFirstResponder:forEvent:",
+	"-supplementalTargetForAction:sender:"
     );
     "NSResponder(OptionalActionMethods)" = (
 	"-capitalizeWord:",
@@ -5255,11 +5312,15 @@
 	"-segmentStyle"
     );
     NSSegmentedControl = (
+	"+segmentedControlWithLabels:trackingMode:target:action:",
+	"+segmentedControlWithImages:trackingMode:target:action:",
 	"-setSegmentCount:",
 	"-segmentCount",
 	"-setSelectedSegment:",
 	"-selectedSegment",
 	"-selectSegmentWithTag:",
+	"-setTrackingMode:",
+	"-trackingMode",
 	"-setWidth:forSegment:",
 	"-widthForSegment:",
 	"-setImage:forSegment:",
@@ -5302,6 +5363,8 @@
 	"-setDelegate:"
     );
     NSSlider = (
+	"+sliderWithTarget:action:",
+	"+sliderWithValue:minValue:maxValue:target:action:",
 	"-altIncrementValue",
 	"-image",
 	"-isVertical",
@@ -5543,8 +5606,11 @@
 	"-setMinimumThickness:",
 	"-maximumThickness",
 	"-setMaximumThickness:",
+	"-behavior",
 	"-holdingPriority",
 	"-canCollapse",
+	"-isCollapsed",
+	"-setCollapsed:",
 	"-collapseBehavior",
 	"-isSpringLoaded",
 	"-setSpringLoaded:",
@@ -5878,6 +5944,8 @@
 	"-numberOfRows",
 	"-setDrawsGrid:",
 	"-drawsGrid",
+	"-setAllowsTypeSelect:",
+	"-allowsTypeSelect",
 	"-setGridColor:",
 	"-gridColor",
 	"-setGridStyleMask:",
@@ -6117,6 +6185,10 @@
 	"-lineFragmentPadding"
     );
     NSTextField = (
+	"+labelWithString:",
+	"+labelWithAttributedString:",
+	"+textFieldWithString:",
+	"+wrappingLabelWithString:",
 	"-isEditable",
 	"-isSelectable",
 	"-setEditable:",
@@ -6432,6 +6504,7 @@
 	"-tokenizingCharacterSet"
     );
     NSToolbar = (
+	"-init",
 	"-initWithIdentifier:",
 	"-insertItemWithItemIdentifier:atIndex:",
 	"-removeItemAtIndex:",
@@ -6497,7 +6570,15 @@
     );
     NSToolbarItemGroup = (
 	"-setSubitems:",
-	"-subitems"
+	"-subitems",
+	"-selectionMode",
+	"-setSelectionMode:",
+	"-controlRepresentation",
+	"-setControlRepresentation:",
+	"-selectedIndex",
+	"-setSelectedIndex:",
+	"-isSelectedAtIndex:",
+	"-setSelected:atIndex:"
     );
     NSTrackingArea = (
 	"-initWithRect:options:owner:userInfo:",
@@ -6660,6 +6741,7 @@
 	"-convertRectToBase:",
 	"-convertSizeFromBase:",
 	"-convertSizeToBase:",
+	"-backingAlignedRect:options:",
 	"-setPostsFrameChangedNotifications:",
 	"-postsFrameChangedNotifications",
 	"-setPostsBoundsChangedNotifications:",
@@ -6695,6 +6777,8 @@
 	"-setHidden:",
 	"-isHidden",
 	"-isHiddenOrHasHiddenAncestor",
+	"-viewDidHide",
+	"-viewDidUnhide",
 	"-drawRect:",
 	"-visibleRect",
 	"-canDraw",
@@ -6832,6 +6916,20 @@
 	"-shadow",
 	"-setShadow:"
     );
+    "NSView(NSConstraintBasedLayoutAnchors)" = (
+	"-leadingAnchor",
+	"-trailingAnchor",
+	"-leftAnchor",
+	"-rightAnchor",
+	"-centerXAnchor",
+	"-topAnchor",
+	"-bottomAnchor",
+	"-centerYAnchor",
+	"-firstBaselineAnchor",
+	"-lastBaselineAnchor",
+	"-widthAnchor",
+	"-heightAnchor"
+    );
     "NSView(NSConstraintBasedLayoutCoreMethods)" = (
 	"-updateConstraints",
 	"-updateConstraintsForSubtreeIfNeeded",
@@ -6842,7 +6940,9 @@
     );
     "NSView(NSConstraintBasedLayoutInstallingConstraints)" = (
 	"-addConstraint:",
-	"-addConstraints:"
+	"-addConstraints:",
+	"-removeConstraint:",
+	"-removeConstraints:"
     );
     "NSView(NSLayoutGuideSupport)" = (
 	"-addLayoutGuide:",
@@ -6870,6 +6970,7 @@
 	"-title",
 	"-setView:",
 	"-view",
+	"-isViewLoaded",
 	"-loadView",
 	"-nibName",
 	"-nibBundle",
@@ -6884,6 +6985,9 @@
 	"-viewDidAppear",
 	"-viewWillDisappear",
 	"-viewDidDisappear",
+	"-updateViewConstraints",
+	"-viewWillLayout",
+	"-viewDidLayout",
 	"-dismissViewController:",
 	"-dismissController:"
     );

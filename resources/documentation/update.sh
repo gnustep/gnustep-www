@@ -68,15 +68,18 @@ build() {
     make $1 clean
     echo "#### Pass one pull changes in" `pwd`
     git pull
-    echo "#### Pass one build indexes in" `pwd`
+  fi
+  if [ $iteration = 2 ]
+  then
+    echo "#### Pass two build indexes in" `pwd`
     AGSDOC_INDEXING=yes make -j$PAR $1 messages=yes install
   else
-    echo "#### Pass two build html in" `pwd`
+    echo "#### Pass three build html in" `pwd`
     AGSDOC_INDEXING=no make -j$PAR $1 messages=yes install
   fi
 }
 
-for iteration in 1 2
+for iteration in 1 2 3
 do
 
   if [ $iteration = 1 ]
